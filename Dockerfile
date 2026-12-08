@@ -1,8 +1,7 @@
 # syntax=docker.io/docker/dockerfile:1
 
-FROM node:24-alpine AS base
-RUN apk add --no-cache libc6-compat postgresql-client \
-    && corepack enable
+FROM node:lts-alpine AS base
+RUN apk add --no-cache libc6-compat postgresql-client
 
 # Install dependencies only when needed
 FROM base AS deps
